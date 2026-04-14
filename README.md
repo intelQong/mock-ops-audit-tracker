@@ -6,7 +6,7 @@
 
 `Google AppSheet` · `Google Sheets` · `AppSheet Automation (bots)` · `No-Code`
 
-[Case study](#case-study) · [Architecture](#architecture) · [Data model](#data-model) · [Build it step by step](#build-guide) · [Test checklist](#test-checklist) · [Limits](#known-limits)
+[Case study](#case-study) · [Architecture](#architecture) · [Data model](#data-model) · [Build it step by step](#build-guide) · [Test checklist](#test-checklist) · [Limits](#known-limits) · [Technical docs](docs/README.md)
 
 </div>
 
@@ -116,7 +116,7 @@ The guide rebuilds the whole app from an empty Google Drive. Table and column na
 
 ### Step 1 — Create the Google Sheet
 
-Create one spreadsheet called `Mock Ops Tracker` with six tabs. Row 1 of each tab holds these headers, exactly:
+Create one spreadsheet called `Mock Ops Tracker` with six tabs. Row 1 of each tab holds these headers, exactly (or import the CSV files in [`templates/`](templates), one per tab: File → Import → Insert new sheet):
 
 | Tab | Row-1 headers |
 |---|---|
@@ -297,7 +297,7 @@ Add these **virtual columns** to `Students` (Data → Columns → + Add virtual 
 
 **Bot 3: `Audit check-ins`** — Event: Data change · `CheckIns` · Adds only. Add new rows to `AuditLog`: `Table` `"CheckIns"`, `RecordID` `[StudentID]`, `Action` `"Add"`, `ChangedBy` `[CheckedInBy]`, `After` `CONCATENATE([MockType], " at ", [CheckedInAt], "; mocks left ", [StudentID].[MocksLeft])`.
 
-**Bot 4: `Expiry alerts`** — Event: **Schedule**, daily at 08:00, **For each row in table** `Students`, filter:
+**Bot 4: `Expiry alerts`** — Event: **Schedule**, daily at 08:00, time zone Asia/Dhaka, **For each row in table** `Students`, filter:
 
 ```
 AND([Status] = "Active", [ExpiryDate] >= TODAY(), [ExpiryDate] <= TODAY() + 3)
@@ -344,6 +344,10 @@ Run these with two staff accounts (one `Lead`, one `Admin`) and three test stude
 | 8 | Open `AuditLog` | One row per add/edit/check-in with who, when, before and after; no duplicate row for the PIN clear |
 | 9 | As a Lead, try to delete a student | No delete action |
 | 10 | As a Lead, look for the `Audit log` view | Not shown |
+
+## Technical documentation
+
+Reference docs for running and changing the app are in [`docs/`](docs/README.md): [architecture](docs/architecture.md), [data dictionary](docs/data-dictionary.md), [business rules](docs/business-rules.md), [automation](docs/automation.md), [security model](docs/security.md), [operations runbook](docs/operations.md) and [troubleshooting](docs/troubleshooting.md).
 
 ## Known limits
 
